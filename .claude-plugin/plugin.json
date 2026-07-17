@@ -1,0 +1,14 @@
+{
+  "name": "vibrai",
+  "version": "1.2.0",
+  "description": "Drive Ableton Live from Claude Code. Generate, render, and arrange music with the Vibrai CLI — requires a separate Vibrai license (free trial at vibrai.io).",
+  "author": {
+    "name": "Joe Chavez",
+    "email": "joe@vibrai.io"
+  },
+  "license": "MIT",
+  "homepage": "https://vibrai.io",
+  "repository": "https://github.com/cssllcio/vibrai-claude-plugin",
+  "keywords": ["ableton", "live", "music", "midi", "generation", "composition"],
+  "skills": ["./skills/vibrai"]
+}
