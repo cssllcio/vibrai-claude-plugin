@@ -29,9 +29,11 @@ fi
 mkdir -p skills/vibrai
 "$VIBRAI_BIN" skill print > skills/vibrai/SKILL.md
 
-tmp="$(mktemp)"
-jq --arg v "$VERSION" '.version = $v' .claude-plugin/plugin.json > "$tmp"
-mv "$tmp" .claude-plugin/plugin.json
+# Targeted substitution (not a jq round-trip) so this only touches the
+# version line — jq's default writer reformats the whole file (e.g.
+# collapses/expands array line-breaks), which would touch unrelated fields.
+sed -i.bak -E "s/(\"version\": *)\"[^\"]*\"/\1\"$VERSION\"/" .claude-plugin/plugin.json
+rm -f .claude-plugin/plugin.json.bak
 
 echo "publish.sh: skills/vibrai/SKILL.md and plugin.json updated to $VERSION"
 echo "Review the diff, then: git add -A && git commit -m \"chore: publish v$VERSION\" && git push"
