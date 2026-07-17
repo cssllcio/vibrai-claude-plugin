@@ -62,3 +62,16 @@ test('vibrai not on PATH at all exits non-zero with a diagnostic', () => {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /not found on PATH/);
 });
+
+test('Vibrai.Mcp exists but is not executable: spawn error is reported, not silent', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vibrai-launcher-noexec-'));
+  writeFixtureBin(dir, 'vibrai', '#!/bin/sh\necho fixture vibrai\n');
+  const mcpPath = path.join(dir, 'Vibrai.Mcp');
+  fs.writeFileSync(mcpPath, 'not executable\n');
+  fs.chmodSync(mcpPath, 0o644);
+
+  const result = runLauncher([dir, process.env.PATH]);
+
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /failed to start/);
+});

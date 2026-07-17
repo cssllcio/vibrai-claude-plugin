@@ -33,4 +33,8 @@ if (!fs.existsSync(mcpBin)) {
 }
 
 const result = spawnSync(mcpBin, process.argv.slice(2), { stdio: 'inherit' });
+if (result.error) {
+  process.stderr.write(`vibrai-mcp-launcher: failed to start '${mcpBin}': ${result.error.message}\n`);
+  process.exit(1);
+}
 process.exit(result.status ?? 1);

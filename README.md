@@ -7,13 +7,14 @@
 ## Prerequisites
 
 - [Install Vibrai](https://vibrai.io) and start a free trial, or use an existing license.
-- Ableton Live 11+ with Max for Live, for actually producing music (the skill itself installs fine without Live open — it just won't be able to do anything until Live is running).
+- Ableton Live 12 with Max for Live, for actually producing music (the skill itself installs fine without Live open — it just won't be able to do anything until Live is running).
+- Node.js on `PATH`, if you want MCP auto-registration (see below) — the skill itself only needs the `vibrai` CLI and works without Node.
 
 ## What happens on install
 
 - If `vibrai` isn't found on your `PATH`, the skill tells you to install it and start a free trial — it does nothing else.
-- If `vibrai` is installed via the full installer (macOS `.pkg` / Windows installer), this plugin also auto-registers Vibrai's MCP server, so Claude Code gets direct tool access (94 tools: tracks, clips, notes, scenes, automation, generation, and more) instead of just CLI commands.
-- If `vibrai` is installed via Homebrew (CLI-only), the skill still works by driving the CLI directly — MCP auto-registration is skipped since the MCP server binary isn't part of that install path.
+- If `vibrai` is installed via the full installer (macOS `.pkg` / Windows installer) **and** `node` is on `PATH`, this plugin also auto-registers Vibrai's MCP server, so Claude Code gets direct tool access (tracks, clips, notes, scenes, automation, generation, and more) instead of just CLI commands.
+- If `vibrai` is installed via Homebrew (CLI-only), or if `node` isn't on `PATH` (Claude Code's native installer doesn't itself guarantee this), the skill still works by driving the CLI directly — MCP auto-registration is skipped, not required.
 
 ## Source
 
