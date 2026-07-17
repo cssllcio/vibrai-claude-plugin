@@ -10,5 +10,6 @@
   "homepage": "https://vibrai.io",
   "repository": "https://github.com/cssllcio/vibrai-claude-plugin",
   "keywords": ["ableton", "live", "music", "midi", "generation", "composition"],
-  "skills": ["./skills/vibrai"]
+  "skills": ["./skills/vibrai"],
+  "mcpServers": "./.mcp.json"
 }

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vibrai": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/vibrai-mcp-launcher.js"]
+    }
+  }
+}
